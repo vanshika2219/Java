@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Register Service Request</title>
+</head>
+
+<body>
+
+    <h2>Register Service Request</h2>
+
+    <form th:action="@{/saveService}"
+          th:object="${serviceRequest}"
+          method="post">
+
+        Customer Name:
+        <input type="text"
+               th:field="*{customerName}"
+               required>
+        <br><br>
+
+        Mobile Number:
+        <input type="text"
+               th:field="*{mobileNumber}"
+               required>
+        <br><br>
+
+        Appliance Type:
+
+        <select th:field="*{applianceType}" required>
+
+            <option value="">Select Appliance</option>
+
+            <option value="AC">AC</option>
+
+            <option value="Refrigerator">
+                Refrigerator
+            </option>
+
+            <option value="Washing Machine">
+                Washing Machine
+            </option>
+
+            <option value="TV">TV</option>
+
+        </select>
+
+        <br><br>
+
+        Problem Description:
+
+        <br>
+
+        <textarea th:field="*{problemDescription}"
+                  required>
+        </textarea>
+
+        <br><br>
+
+        Service Location:
+
+        <br>
+
+        <textarea th:field="*{serviceLocation}"
+                  required>
+        </textarea>
+
+        <br><br>
+
+        Request Date:
+
+        <input type="date"
+               th:field="*{requestDate}"
+               required>
+
+        <br><br>
+
+        <button type="submit">
+            Register Service
+        </button>
+
+    </form>
+
+    <br>
+
+    <a th:href="@{/home}">Back to Home</a>
+
+</body>
+</html>

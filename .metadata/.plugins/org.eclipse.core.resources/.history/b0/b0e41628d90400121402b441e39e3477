@@ -1,0 +1,15 @@
+package com.example.mock.controller;
+
+import org.springframework.stereotype.Controller;
+
+import com.example.mock.repository.ServiceRepository;
+
+@Controller
+public class ServiceController {
+	
+	private final ServiceRepository repo;
+	
+	public ServiceController(ServiceRepository repo) {
+		this.repo = repo; 
+	}
+}

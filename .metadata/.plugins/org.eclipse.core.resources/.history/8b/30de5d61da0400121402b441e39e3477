@@ -1,0 +1,26 @@
+package com.example.mock.controller;
+
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
+
+import com.example.mock.repository.ServiceRepository;
+
+import jakarta.servlet.http.HttpSession;
+
+@Controller
+public class ServiceController {
+	
+	private final ServiceRepository repo;
+	
+	public ServiceController(ServiceRepository repo) {
+		this.repo = repo; 
+	}
+	
+	@GetMapping("/")
+	public String home(HttpSession session) {
+		if(session.getAttribute("username") == null) {
+			return "redirect:/";
+		}
+		return "home";
+	}
+}

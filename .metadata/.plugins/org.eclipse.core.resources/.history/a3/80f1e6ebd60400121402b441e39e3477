@@ -1,0 +1,5 @@
+package com.example.mock.repository;
+
+public class ServiceRepository {
+
+}
